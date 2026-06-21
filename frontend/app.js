@@ -4,8 +4,19 @@ const template = document.querySelector("#campaignTemplate");
 const message = document.querySelector("#message");
 const refreshBtn = document.querySelector("#refreshBtn");
 const quotePreview = document.querySelector("#quotePreview");
+const quoteFormula = document.querySelector("#quoteFormula");
 const money = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" });
 const number = new Intl.NumberFormat("zh-CN");
+
+const INITIAL_FORM_STATE = {
+  clientName: "星河零售",
+  campaignName: "夏季短视频推广",
+  channel: "搜索广告",
+  startDate: "2026-06-20",
+  endDate: "2026-06-30",
+  unitPrice: "3.60",
+  quotedQuantity: "18000"
+};
 
 const statusLabels = {
   quoted: "已报价",
@@ -16,21 +27,39 @@ const statusLabels = {
 
 function readQuoteForm() {
   const data = new FormData(form);
+  const unitPrice = Number(data.get("unitPrice"));
+  const quotedQuantity = Number(data.get("quotedQuantity"));
   return {
     clientName: data.get("clientName").trim(),
     campaignName: data.get("campaignName").trim(),
     channel: data.get("channel"),
     startDate: data.get("startDate"),
     endDate: data.get("endDate"),
-    unitPrice: Number(data.get("unitPrice")),
-    quotedQuantity: Number(data.get("quotedQuantity"))
+    unitPrice: unitPrice,
+    quotedQuantity: quotedQuantity,
+    quoteAmount: Math.round(unitPrice * quotedQuantity * 100) / 100
   };
 }
 
 function updatePreview() {
   const payload = readQuoteForm();
   const total = payload.unitPrice * payload.quotedQuantity;
-  quotePreview.textContent = Number.isFinite(total) ? money.format(total) : money.format(0);
+  const validTotal = Number.isFinite(total) ? total : 0;
+  quotePreview.textContent = money.format(validTotal);
+  const priceText = Number.isFinite(payload.unitPrice) ? money.format(payload.unitPrice) : money.format(0);
+  const qtyText = Number.isFinite(payload.quotedQuantity) ? number.format(payload.quotedQuantity) : "0";
+  quoteFormula.textContent = `单价 ${priceText} × 数量 ${qtyText} = ${money.format(validTotal)}`;
+}
+
+function resetQuoteForm() {
+  form.elements.clientName.value = INITIAL_FORM_STATE.clientName;
+  form.elements.campaignName.value = INITIAL_FORM_STATE.campaignName;
+  form.elements.channel.value = INITIAL_FORM_STATE.channel;
+  form.elements.startDate.value = INITIAL_FORM_STATE.startDate;
+  form.elements.endDate.value = INITIAL_FORM_STATE.endDate;
+  form.elements.unitPrice.value = INITIAL_FORM_STATE.unitPrice;
+  form.elements.quotedQuantity.value = INITIAL_FORM_STATE.quotedQuantity;
+  updatePreview();
 }
 
 async function request(path, options = {}) {
@@ -155,8 +184,9 @@ form.addEventListener("submit", async (event) => {
 
 refreshBtn.addEventListener("click", async () => {
   try {
+    resetQuoteForm();
     await loadCampaigns();
-    showMessage("数据已刷新。");
+    showMessage("数据已刷新，表单已重置。");
   } catch (error) {
     showMessage(error.message, true);
   }

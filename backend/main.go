@@ -52,6 +52,7 @@ type CampaignRequest struct {
 	EndDate        string  `json:"endDate"`
 	UnitPrice      float64 `json:"unitPrice"`
 	QuotedQuantity int64   `json:"quotedQuantity"`
+	QuoteAmount    float64 `json:"quoteAmount"`
 }
 
 type ExecutionRequest struct {
@@ -393,6 +394,19 @@ func validateCampaign(req CampaignRequest) error {
 	}
 	if req.QuotedQuantity <= 0 {
 		return errors.New("报价数量必须大于 0")
+	}
+	expectedAmount := roundMoney(req.UnitPrice * float64(req.QuotedQuantity))
+	actualAmount := roundMoney(req.QuoteAmount)
+	expectedCents := int64(math.Round(expectedAmount * 100))
+	actualCents := int64(math.Round(actualAmount * 100))
+	diffCents := expectedCents - actualCents
+	if diffCents < 0 {
+		diffCents = -diffCents
+	}
+	if diffCents > 1 {
+		diffFloat := float64(diffCents) / 100.0
+		return fmt.Errorf("报价金额校验失败：服务端计算为 %.2f (单价 %.2f × 数量 %d)，您传入的金额为 %.2f，差额 %.2f 超出允许范围，请刷新页面后重试",
+			expectedAmount, req.UnitPrice, req.QuotedQuantity, actualAmount, diffFloat)
 	}
 	start, err := time.Parse("2006-01-02", req.StartDate)
 	if err != nil {

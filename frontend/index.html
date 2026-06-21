@@ -50,15 +50,22 @@
           <label>
             执行单价
             <input name="unitPrice" type="number" min="0.01" step="0.01" required value="3.60">
+            <small class="input-hint">建议范围：¥0.50 ~ ¥50.00</small>
           </label>
           <label>
             报价数量
             <input name="quotedQuantity" type="number" min="1" step="1" required value="18000">
+            <small class="input-hint">建议范围：100 ~ 1,000,000</small>
           </label>
         </div>
         <div class="quote-total">
-          <span>报价金额</span>
-          <strong id="quotePreview">¥64,800.00</strong>
+          <div class="quote-total-main">
+            <span>报价金额</span>
+            <strong id="quotePreview">¥64,800.00</strong>
+          </div>
+          <div class="quote-breakdown">
+            <span id="quoteFormula">单价 ¥3.60 × 数量 18,000 = ¥64,800.00</span>
+          </div>
         </div>
         <button class="primary" type="submit">创建报价</button>
       </form>

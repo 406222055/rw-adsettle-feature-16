@@ -1,5 +1,5 @@
 {
-  "nextId": 3,
+  "nextId": 7,
   "campaigns": [
     {
       "id": 1,
@@ -37,6 +37,78 @@
       "createdAt": "2026-06-17T08:28:09.6747509Z",
       "updatedAt": "2026-06-20T08:28:09.6747509Z",
       "settledAt": "2026-06-20T08:28:09.6747509Z"
+    },
+    {
+      "id": 3,
+      "clientName": "????",
+      "campaignName": "??????",
+      "channel": "????",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 3.6,
+      "quotedQuantity": 18000,
+      "quoteAmount": 64800,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "quoted",
+      "createdAt": "2026-06-21T03:44:58.2803405Z",
+      "updatedAt": "2026-06-21T03:44:58.2803405Z"
+    },
+    {
+      "id": 4,
+      "clientName": "t5",
+      "campaignName": "test5",
+      "channel": "搜索广告",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 50,
+      "quotedQuantity": 100,
+      "quoteAmount": 5000,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "quoted",
+      "createdAt": "2026-06-21T03:46:07.8363834Z",
+      "updatedAt": "2026-06-21T03:46:07.8363834Z"
+    },
+    {
+      "id": 5,
+      "clientName": "t3",
+      "campaignName": "test3",
+      "channel": "搜索广告",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 50,
+      "quotedQuantity": 100,
+      "quoteAmount": 5000,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "quoted",
+      "createdAt": "2026-06-21T03:47:33.3890339Z",
+      "updatedAt": "2026-06-21T03:47:33.3890339Z"
+    },
+    {
+      "id": 6,
+      "clientName": "t5",
+      "campaignName": "test5",
+      "channel": "搜索广告",
+      "startDate": "2026-06-20",
+      "endDate": "2026-06-30",
+      "unitPrice": 50,
+      "quotedQuantity": 100,
+      "quoteAmount": 5000,
+      "executedQuantity": 0,
+      "executionNote": "",
+      "settlementAmount": 0,
+      "settlementStatus": "none",
+      "status": "quoted",
+      "createdAt": "2026-06-21T03:47:33.3895308Z",
+      "updatedAt": "2026-06-21T03:47:33.3895308Z"
     }
   ]
 }
